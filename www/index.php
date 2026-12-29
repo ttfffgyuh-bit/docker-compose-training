@@ -1,53 +1,56 @@
-<!-- put in ./www directory -->
-
+<!DOCTYPE html>
 <html>
- <head>
-  <title>Hello...</title>
-
-  <!-- <meta charset="utf-8">  -->
-
-  <link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.0/jquery.min.js"></script>
-  <script src="http://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
-
+<head>
+    <meta charset="UTF-8">
+    <title>Docker Compose Training</title>
 </head>
 <body>
-    <div class="container">
-        <h1>Hi! I'm happy</h1>
 
+<h1>Docker Compose Training</h1>
 
-    <?php
-    $conn = mysqli_connect('db', 'user', 'test', 'myDb');
+<h2>MySQL</h2>
 
-    if (mysqli_connect_errno()) {
-      echo "Failed to connect to MySQL: " . mysqli_connect_error();
-      exit();
+<?php
+$conn = mysqli_connect('db', 'user', 'test', 'myDb');
+
+$result = mysqli_query($conn, "SELECT * FROM Person");
+
+echo '<table border="1" cellpadding="8">';
+echo '<tr><th>ID</th><th>Name</th></tr>';
+
+while ($row = mysqli_fetch_assoc($result)) {
+    echo '<tr>';
+    foreach ($row as $value) {
+        echo '<td>' . htmlspecialchars((string)$value) . '</td>';
     }
+    echo '</tr>';
+}
 
-    echo("hhh");
+echo '</table>';
+mysqli_close($conn);
+?>
 
-    $query = "SELECT * From Person";
-    $result = mysqli_query($conn, $query);
+<h2>PostgreSQL</h2>
 
-    echo '<table class="table table-striped">';
-    echo '<thead><tr><th></th><th>id</th><th>name</th></tr></thead>';
-    while($value = $result->fetch_array())
-    {
-        echo '<tr>';
-        echo '<td><a href="#"><span class="glyphicon glyphicon-search"></span></a></td>';
-        foreach($value as $element){
-            echo '<td>' . $element . '</td>';
-        }
+<?php
+$conn = pg_connect("host=postgresql port=5432 dbname=myDb user=user password=test");
 
-        echo '</tr>';
+$result = pg_query($conn, "SELECT * FROM person");
+
+echo '<table border="1" cellpadding="8">';
+echo '<tr><th>ID</th><th>Name</th></tr>';
+
+while ($row = pg_fetch_assoc($result)) {
+    echo '<tr>';
+    foreach ($row as $value) {
+        echo '<td>' . htmlspecialchars((string)$value) . '</td>';
     }
-    echo '</table>';
+    echo '</tr>';
+}
 
-    $result->close();
+echo '</table>';
+pg_close($conn);
+?>
 
-    mysqli_close($conn);
-
-    ?>
-    </div>
 </body>
 </html>
